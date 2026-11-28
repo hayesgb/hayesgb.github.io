@@ -36,9 +36,9 @@ export const CAREER: CareerEra[] = [
 			{
 				dates: 'Apr 2023 – now',
 				icon: 'bolt',
-				title: 'Carrier · Associate Director, Data Science Strategy & Architecture',
+				title: 'Carrier Energy · Data & AI Lead (Associate Director, Data Science Strategy & Architecture)',
 				summary:
-					'Founded and lead the data and AI function for Carrier Energy, which turns residential HVAC into dispatchable grid capacity. The platform is the technical foundation of the Carrier–Google Cloud partnership announced in March 2025, and Carrier is the launch partner for battery-enabled heat pumps in PG&E’s SHARE virtual power plant.',
+					'Founded and lead the data and AI function for Carrier Energy, an internal startup that turns residential HVAC into dispatchable grid capacity. Carrier’s technical counterpart to Google Cloud; the work contributed to the Carrier–Google partnership announced in March 2025. Carrier is the launch partner for battery-enabled heat pumps in PG&E’s SHARE virtual power plant.',
 			},
 			{
 				dates: 'Jan 2022 – Feb 2023',
