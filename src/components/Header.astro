@@ -1,69 +1,35 @@
 ---
-import { SITE_TITLE, SOCIAL } from '../consts';
+import { AUTHOR } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 ---
 
-<header>
-	<nav>
-		<h2><a href="/">{SITE_TITLE}</a></h2>
-		<div class="internal-links">
-			<HeaderLink href="/">Home</HeaderLink>
-			<HeaderLink href="/articles">Articles</HeaderLink>
-			<HeaderLink href="/patents">Patents</HeaderLink>
-			<HeaderLink href="/about">About</HeaderLink>
-		</div>
-		<div class="social-links">
-			{
-				SOCIAL.map((s) => (
-					<a href={s.href} target="_blank" rel="noopener">
-						{s.label}
-					</a>
-				))
-			}
-		</div>
+<header class="container">
+	<a href="/" class="name">{AUTHOR}</a>
+	<nav aria-label="Main">
+		<HeaderLink href="/articles/">Writing</HeaderLink>
+		<HeaderLink href="/patents/">Patents</HeaderLink>
+		<HeaderLink href="/#career">Career</HeaderLink>
+		<HeaderLink href="/about/">About</HeaderLink>
 	</nav>
 </header>
 <style>
 	header {
-		margin: 0;
-		padding: 0 1em;
-		background: white;
-		box-shadow: 0 2px 8px rgba(var(--black), 5%);
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 16px;
+		padding-top: 32px;
+		padding-bottom: 32px;
 	}
-	h2 {
-		margin: 0;
-		font-size: 1em;
-	}
-
-	h2 a,
-	h2 a.active {
+	.name {
+		font-weight: 600;
 		text-decoration: none;
 	}
 	nav {
 		display: flex;
-		align-items: center;
-		justify-content: space-between;
-	}
-	nav a {
-		padding: 1em 0.5em;
-		color: var(--black);
-		border-bottom: 4px solid transparent;
-		text-decoration: none;
-	}
-	nav a.active {
-		text-decoration: none;
-		border-bottom-color: var(--accent);
-	}
-	.social-links,
-	.social-links a {
-		display: flex;
-		gap: 0.75em;
-		align-items: center;
-		font-size: 0.9em;
-	}
-	@media (max-width: 720px) {
-		.social-links {
-			display: none;
-		}
+		flex-wrap: wrap;
+		gap: 24px;
+		font-size: 15px;
 	}
 </style>

@@ -1,8 +1,22 @@
 ---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Avatar from '../components/Avatar.astro';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-import { AUTHOR, LANDING_PAGE_TITLE, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import TimelineIcon from '../components/TimelineIcon.astro';
+import { SITE_DESCRIPTION, SITE_TITLE, SOCIAL, TAGLINE } from '../consts';
+import { CAREER } from '../data/career';
+import { countApplications, countGranted, PATENT_GROUPS } from '../data/patents';
+import { readingTime } from '../utils';
+
+const posts = (await getCollection('articles', ({ data }) => import.meta.env.DEV || !data.draft))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
+const granted = countGranted(PATENT_GROUPS);
+const applications = countApplications(PATENT_GROUPS);
 ---
 
 <!doctype html>
@@ -12,23 +26,326 @@ import { AUTHOR, LANDING_PAGE_TITLE, SITE_DESCRIPTION, SITE_TITLE } from '../con
 	</head>
 	<body>
 		<Header />
-		<main>
-			<h1>{LANDING_PAGE_TITLE}</h1>
-			<p>
-				I am a global technology leader, data scientist and chemist, currently working in
-				Data Science Strategy &amp; Architecture at Carrier. This is my personal microsite,
-				where I write about topics unrelated to my current employment.
-			</p>
-			<p>
-				My experience includes 15 years in Data Science, MLOps and Enterprise/System
-				Architecture, and 20 years in Coil Coatings. I'm a fan of open source software, an
-				advocate of Design Thinking and a student of AI.
-			</p>
-			<p>
-				Read the <a href="/articles">articles</a>, browse my <a href="/patents">patents &amp; projects</a>,
-				or learn more <a href="/about">about me</a>.
-			</p>
+		<main class="container">
+			<section class="intro">
+				<Avatar size={96} loading="eager" />
+				<h1>{TAGLINE}</h1>
+				<p>
+					I lead the data and AI function for Carrier Energy, after building data science and engineering
+					teams at Ecolab and Coiled. Before that I spent twenty years at Valspar, most of them in coil
+					coatings, which is where most of my {granted} U.S. patents come from. Here I write about industrial data, AI, and
+					how the pieces fit together. Opinions are my own and unrelated to my employer.
+				</p>
+				<div class="links">
+					{SOCIAL.map((s) => <a href={s.href} rel="me noopener">{s.label}</a>)}
+					<a href="/rss.xml">RSS</a>
+				</div>
+			</section>
+
+			<section class="block" aria-labelledby="latest">
+				<div class="block-head">
+					<h2 id="latest" class="eyebrow">Latest writing</h2>
+					<a href="/articles/">All writing</a>
+				</div>
+				<ul class="posts">
+					{
+						posts.map((post) => (
+							<li>
+								<a href={`/articles/${post.id}/`} class="post">
+									{post.data.heroImage && (
+										<Image src={post.data.heroImage} alt="" width={336} height={224} class="thumb" />
+									)}
+									<span class="post-text">
+										<span class="post-title">{post.data.title}</span>
+										<span class="meta">
+											<FormattedDate date={post.data.pubDate} /> · {readingTime(post.body)} min read
+										</span>
+										{(post.data.subtitle || post.data.description) && (
+											<span class="post-desc">{post.data.description ?? post.data.subtitle}</span>
+										)}
+									</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+
+			<section id="career" class="block" aria-labelledby="career-h">
+				<h2 id="career-h" class="eyebrow">Career</h2>
+				{
+					CAREER.map((era) => (
+						<div class:list={['era', { current: era.current }]}>
+							<p class="era-label">
+								{era.label} · {era.span}
+							</p>
+							<ol class="timeline">
+								{era.entries.map((e) => (
+									<li>
+										<span class:list={['mark', { pivot: e.pivot }]}>
+											<TimelineIcon name={e.icon} />
+										</span>
+										<div class="entry">
+											<span class="meta">{e.dates}</span>
+											<span class="entry-title">{e.title}</span>
+											{e.summary && <span class="entry-summary">{e.summary}</span>}
+											{e.roles && (
+												<ol class="roles">
+													{e.roles.map((r) => (
+														<li>
+															<span class="meta">{r.dates}</span>
+															<span class="role-title">{r.title}</span>
+															{r.summary && <span class="entry-summary">{r.summary}</span>}
+														</li>
+													))}
+												</ol>
+											)}
+										</div>
+									</li>
+								))}
+							</ol>
+						</div>
+					))
+				}
+			</section>
+
+			<section id="patents" class="block" aria-labelledby="patents-h">
+				<div class="block-head">
+					<h2 id="patents-h" class="eyebrow">Patents · {granted} granted · {applications} applications</h2>
+					<a href="/patents/">Full list</a>
+				</div>
+				{
+					PATENT_GROUPS.map((grp) => (
+						<div class="pgroup">
+							<h3>
+								{grp.field} <span>· {grp.patents.reduce((n, p) => n + p.numbers.length, 0)}</span>
+							</h3>
+							<ul>
+								{grp.patents.map((p) => (
+									<li>
+										<a href={p.numbers[0].href}>{p.title}</a>
+										<span class="meta">
+											{p.numbers.length > 1 ? `${p.numbers.length} patents` : p.numbers[0].id}
+										</span>
+									</li>
+								))}
+							</ul>
+						</div>
+					))
+				}
+			</section>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	.intro {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+		padding: 56px 0 56px;
+	}
+	.intro h1 {
+		font-size: 34px;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+	}
+	.intro p {
+		margin: 0;
+		font-size: 17px;
+		color: var(--text-2);
+	}
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 20px;
+		font-size: 15px;
+	}
+
+	.block {
+		padding: 40px 0;
+		border-top: 1px solid var(--rule);
+	}
+	.block > .eyebrow {
+		margin-bottom: 32px;
+	}
+	.block-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		margin-bottom: 24px;
+	}
+	.block-head a {
+		font-size: 14px;
+		color: var(--muted);
+	}
+
+	.posts {
+		display: flex;
+		flex-direction: column;
+		gap: 28px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.post {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 20px;
+		align-items: flex-start;
+		text-decoration: none;
+	}
+	.thumb {
+		flex: 0 0 168px;
+		width: 168px;
+		height: 112px;
+		object-fit: cover;
+		border-radius: 8px;
+	}
+	.post-text {
+		flex: 1 1 300px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+	.post-title {
+		font-size: 18px;
+		font-weight: 600;
+		line-height: 1.35;
+		color: var(--text);
+	}
+	.post:hover .post-title {
+		color: var(--accent);
+	}
+	.post-desc {
+		font-size: 15px;
+		color: var(--text-2);
+	}
+
+	.era-label {
+		margin: 0 0 16px;
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--muted);
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+	.era.current .era-label {
+		color: var(--accent);
+	}
+	.era + .era {
+		margin-top: 40px;
+	}
+	.timeline {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.timeline li {
+		display: flex;
+		gap: 20px;
+		margin-left: 19px;
+		padding-bottom: 28px;
+		border-left: 2px solid var(--rule);
+	}
+	.era.current .timeline li {
+		border-left-color: var(--accent-rule);
+	}
+	.timeline li:last-child {
+		padding-bottom: 0;
+		border-left-color: transparent !important;
+	}
+	.mark {
+		flex: 0 0 40px;
+		height: 40px;
+		margin-left: -21px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+		border-radius: 10px;
+		background: var(--surface);
+		border: 1px solid var(--rule-strong);
+		color: #71717a; /* coatings era: gray */
+	}
+	.era.current .mark {
+		background: var(--accent-soft);
+		border-color: var(--accent-rule);
+		color: var(--accent); /* data era: teal */
+	}
+	.era .mark.pivot {
+		background: var(--accent);
+		border-color: var(--accent);
+		color: #fff;
+	}
+	.entry {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		min-width: 0;
+	}
+	.entry .meta {
+		font-size: 13px;
+	}
+	.entry-title {
+		font-weight: 600;
+	}
+	.roles {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		margin: 8px 0 0;
+		padding: 0 0 0 14px;
+		list-style: none;
+		border-left: 1px solid var(--rule);
+	}
+	/* Reset the outer timeline's item styles for nested roles. */
+	.timeline .roles li {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		margin: 0;
+		padding: 0;
+		border: none;
+	}
+	.role-title {
+		font-weight: 500;
+	}
+	.entry-summary {
+		font-size: 15px;
+		color: var(--text-2);
+	}
+
+	.pgroup + .pgroup {
+		margin-top: 28px;
+	}
+	.pgroup h3 {
+		margin-bottom: 10px;
+		font-size: 15px;
+		font-weight: 600;
+	}
+	.pgroup h3 span {
+		color: var(--muted);
+		font-weight: 400;
+	}
+	.pgroup ul {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: 15px;
+	}
+	.pgroup li {
+		display: flex;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 4px 16px;
+	}
+	.pgroup .meta {
+		font-size: 13px;
+	}
+</style>

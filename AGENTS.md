@@ -29,8 +29,12 @@ Astro-powered static site (Greg's Workbench). Node 20+. No test suite.
 - Articles: `src/content/articles/**/*.{md,mdx}` (collection `articles`).
 - Pages: `src/content/pages/**/*.{md,mdx}` (collection `pages`, rendered at `/<slug>/`).
 - Schemas defined in `src/content.config.ts` (Zod). Frontmatter is type-checked at build.
-- Site-wide data (title, author, social links) lives in `src/consts.ts`. The patents list is
-  `src/content/pages/patents.md`.
+- Site-wide data (title, tagline, bio, social links) lives in `src/consts.ts`.
+- Structured data in `src/data/`: `patents.ts` (patents list, rendered on the landing page and
+  `/patents/`) and `career.ts` (landing-page career timeline; `[BRACKETS]` are placeholders).
+- Author photo: drop `src/assets/me.{jpg,png,webp}` and `Avatar.astro` picks it up (initials until then).
+- Fonts: Inter (`--font-sans`, UI) and Source Serif 4 (`--font-serif`, article reading), via the
+  Astro fonts API Google provider in `astro.config.mjs`.
 - Static files (favicon, robots.txt) go in `public/` → served at root.
 - Images in `src/assets/` are optimized by Astro; images in `public/` are copied verbatim.
 - Build output (`dist/`) and `.astro/` are gitignored.
@@ -56,10 +60,10 @@ Astro-powered static site (Greg's Workbench). Node 20+. No test suite.
 ## Page routing
 
 - `src/pages/index.astro` — landing page.
-- `src/pages/about.astro` — about page.
+- `src/pages/patents.astro` — patents page (from `src/data/patents.ts`).
 - `src/pages/articles/index.astro` — article list (sorted by `pubDate` desc).
 - `src/pages/articles/[...slug].astro` — single article render.
-- `src/pages/[...slug].astro` — renders entries from the `pages` collection (e.g. `/patents/`).
+- `src/pages/[...slug].astro` — renders entries from the `pages` collection (e.g. `/about/` from `src/content/pages/about.md`).
 - `src/pages/rss.xml.js` — Atom feed at `/rss.xml`.
 
 ## Legacy note
