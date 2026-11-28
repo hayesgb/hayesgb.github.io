@@ -1,5 +1,8 @@
 ---
-title: Same Bytes, Different Job; What Makes Telemetry OT In The Age of IoT
+title: Same Bytes, Different Job
+subtitle: What makes telemetry OT in the age of IoT
+description: A soil moisture reading goes to an irrigation valve and to a cloud dashboard. Same bytes, two jobs. Why location-based definitions of OT break, and a test that doesn't.
+tags: [ot, iot, architecture]
 pubDate: 2026-11-07
 draft: false
 ---

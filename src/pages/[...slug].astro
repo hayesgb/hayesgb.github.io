@@ -3,9 +3,10 @@ import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import { AUTHOR } from '../consts';
 
 export async function getStaticPaths() {
-	const pages = await getCollection('pages');
+	const pages = await getCollection('pages', ({ data }) => import.meta.env.DEV || !data.draft);
 	return pages.map((page) => ({
 		params: { slug: page.id },
 		props: page,
@@ -22,25 +23,28 @@ const { title, description } = page.data;
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description ?? title} />
-		<style>
-			main {
-				width: 720px;
-				max-width: calc(100% - 2em);
-				margin: auto;
-				padding: 3em 1em;
-			}
-			.prose h1 {
-				margin-bottom: 1em;
-			}
-		</style>
+		<BaseHead title={`${title} — ${AUTHOR}`} description={description ?? title} />
 	</head>
 	<body>
 		<Header />
-		<main class="prose">
+		<main class="container">
 			<h1>{title}</h1>
-			<Content />
+			<div class="prose">
+				<Content />
+			</div>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	h1 {
+		padding: 56px 0 32px;
+		font-size: 34px;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+	}
+	.prose {
+		font-size: 19px;
+	}
+</style>

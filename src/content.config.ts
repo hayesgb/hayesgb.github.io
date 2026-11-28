@@ -7,6 +7,8 @@ const articles = defineCollection({
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),
+			// Shown under the title on the article page and in lists.
+			subtitle: z.string().optional(),
 			description: z.string().optional(),
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),

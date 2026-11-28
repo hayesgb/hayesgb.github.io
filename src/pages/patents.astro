@@ -1,0 +1,103 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { AUTHOR } from '../consts';
+import { countApplications, countGranted, isApplication, PATENT_GROUPS } from '../data/patents';
+
+const granted = countGranted(PATENT_GROUPS);
+const applications = countApplications(PATENT_GROUPS);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Patents — ${AUTHOR}`}
+			description={`${AUTHOR}'s patents across machine learning, coatings, polymers, and energy.`}
+		/>
+	</head>
+	<body>
+		<Header />
+		<main class="container">
+			<section class="head">
+				<h1>Patents</h1>
+				<p>{granted} granted U.S. patents and {applications} published applications across machine learning, coatings, polymers, and energy.</p>
+			</section>
+			{
+				PATENT_GROUPS.map((grp) => (
+					<section class="group">
+						<h2 class="eyebrow">{grp.field}</h2>
+						<ul>
+							{grp.patents.map((p) => (
+								<li>
+									<span class="ptitle">{p.title}</span>
+									<span class="nums">
+										{p.numbers.map((n) => (
+											<span>
+												<a href={n.href}>{n.id}</a>
+												{isApplication(n.id) && <span class="app">application</span>}
+											</span>
+										))}
+									</span>
+								</li>
+							))}
+						</ul>
+					</section>
+				))
+			}
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.head {
+		padding: 56px 0 40px;
+	}
+	.head h1 {
+		margin-bottom: 12px;
+		font-size: 34px;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+	}
+	.head p {
+		margin: 0;
+		font-size: 17px;
+		color: var(--text-2);
+	}
+	.group {
+		padding: 32px 0;
+		border-top: 1px solid var(--rule);
+	}
+	.group ul {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+		margin: 20px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.group li {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+	.ptitle {
+		font-weight: 500;
+	}
+	.nums {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 16px;
+		font-size: 14px;
+		font-variant-numeric: tabular-nums;
+	}
+	.app {
+		margin-left: 6px;
+		color: var(--muted);
+	}
+	.nums a {
+		color: var(--accent);
+	}
+</style>

@@ -1,88 +1,264 @@
 ---
 import { Image } from 'astro:assets';
+import type { MarkdownHeading } from 'astro';
 import type { CollectionEntry } from 'astro:content';
+import Avatar from '../components/Avatar.astro';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION } from '../consts';
+import { AUTHOR, SHORT_BIO, SITE_DESCRIPTION } from '../consts';
 
-type Props = CollectionEntry<'articles'>['data'];
+type PostLink = { href: string; title: string };
+type Props = CollectionEntry<'articles'>['data'] & {
+	headings?: MarkdownHeading[];
+	minutes?: number;
+	prev?: PostLink;
+	next?: PostLink;
+};
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
-const desc = description ?? SITE_DESCRIPTION;
+const { title, subtitle, description, pubDate, updatedDate, heroImage, tags, headings = [], minutes, prev, next } =
+	Astro.props;
+const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'table-of-contents');
 ---
 
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={desc} />
-		<style>
-			main {
-				width: calc(100% - 2em);
-				max-width: 100%;
-				margin: 0;
-			}
-			.hero-image {
-				width: 100%;
-			}
-			.hero-image img {
-				display: block;
-				margin: 0 auto;
-				border-radius: 12px;
-				box-shadow: var(--box-shadow);
-			}
-			.prose {
-				width: 720px;
-				max-width: calc(100% - 2em);
-				margin: auto;
-				padding: 1em;
-				color: rgb(var(--gray-dark));
-			}
-			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
-			}
-			.title h1 {
-				margin: 0 0 0.5em 0;
-			}
-			.date {
-				margin-bottom: 0.5em;
-				color: rgb(var(--gray));
-			}
-			.last-updated-on {
-				font-style: italic;
-			}
-		</style>
+		<BaseHead title={`${title} — ${AUTHOR}`} description={description ?? subtitle ?? SITE_DESCRIPTION} image={heroImage} />
 	</head>
 
 	<body>
 		<Header />
 		<main>
 			<article>
-				<div class="hero-image">
-					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
-				</div>
-				<div class="prose">
-					<div class="title">
-						<div class="date">
-							<FormattedDate date={pubDate} />
-							{
-								updatedDate && (
-									<div class="last-updated-on">
-										Last updated on <FormattedDate date={updatedDate} />
-									</div>
-								)
-							}
-						</div>
-						<h1>{title}</h1>
-						<hr />
+				<header class="title">
+					{tags.length > 0 && <p class="kicker">{tags.join(' · ')}</p>}
+					<h1>{title}</h1>
+					{subtitle && <p class="subtitle">{subtitle}</p>}
+					<p class="meta">
+						{AUTHOR} · <FormattedDate date={pubDate} />
+						{minutes && ` · ${minutes} min read`}
+						{updatedDate && (
+							<>
+								{' '}· updated <FormattedDate date={updatedDate} />
+							</>
+						)}
+					</p>
+				</header>
+
+				{
+					heroImage && (
+						<figure class="hero">
+							<Image src={heroImage} alt="" width={1040} height={440} />
+						</figure>
+					)
+				}
+
+				<div class="body">
+					<div class="prose">
+						<slot />
 					</div>
-					<slot />
+
+					{
+						toc.length > 1 && (
+							<aside aria-label="Contents">
+								<nav class="toc">
+									<p class="eyebrow">Contents</p>
+									<ol>
+										{toc.map((h) => (
+											<li>
+												<a href={`#${h.slug}`}>{h.text}</a>
+											</li>
+										))}
+									</ol>
+								</nav>
+							</aside>
+						)
+					}
 				</div>
+
+				<footer class="after">
+					<div class="author">
+						<Avatar size={56} />
+						<p>{SHORT_BIO} <a href="/about/">More about me</a></p>
+					</div>
+					{
+						(prev || next) && (
+							<nav class="pager" aria-label="More writing">
+								{prev ? (
+									<a href={prev.href}>
+										<span class="meta">Previous</span>
+										<span>{prev.title}</span>
+									</a>
+								) : (
+									<span />
+								)}
+								{next && (
+									<a href={next.href} class="next">
+										<span class="meta">Next</span>
+										<span>{next.title}</span>
+									</a>
+								)}
+							</nav>
+						)
+					}
+				</footer>
 			</article>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	main {
+		max-width: calc(var(--page) + 48px);
+		margin: 0 auto;
+		padding: 0 24px;
+	}
+	.title {
+		max-width: 760px;
+		margin: 0 auto;
+		padding: 56px 0 40px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 16px;
+		text-align: center;
+	}
+	.kicker {
+		margin: 0;
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--accent);
+	}
+	h1 {
+		font-family: var(--font-serif);
+		font-size: clamp(36px, 6vw, 56px);
+		line-height: 1.08;
+		font-weight: 600;
+		letter-spacing: -0.015em;
+	}
+	.subtitle {
+		margin: 0;
+		font-family: var(--font-serif);
+		font-style: italic;
+		font-size: 22px;
+		line-height: 1.4;
+		color: var(--text-2);
+	}
+	.title .meta {
+		margin: 0;
+	}
+
+	.hero {
+		margin: 0 0 56px;
+	}
+	.hero img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 8px;
+	}
+
+	.body {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: flex-start;
+		gap: 56px;
+	}
+	.prose {
+		flex: 999 1 560px;
+		max-width: 660px;
+		min-width: 0;
+	}
+	/* Drop cap on the first paragraph. */
+	.prose > :global(p:first-of-type)::first-letter {
+		float: left;
+		padding: 6px 10px 0 0;
+		font-size: 3.6em;
+		line-height: 0.85;
+		font-weight: 600;
+		color: var(--accent);
+	}
+
+	aside {
+		flex: 0 1 220px;
+		align-self: stretch;
+	}
+	.toc {
+		position: sticky;
+		top: 24px;
+		padding-top: 8px;
+		font-size: 14px;
+		line-height: 1.45;
+	}
+	.toc .eyebrow {
+		margin-bottom: 10px;
+		font-size: 12px;
+	}
+	.toc ol {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		margin: 0;
+		padding-left: 18px;
+		color: var(--muted);
+	}
+	.toc a {
+		color: var(--muted);
+		text-decoration: none;
+	}
+	.toc a:hover {
+		color: var(--accent);
+	}
+	@media (max-width: 960px) {
+		aside {
+			display: none;
+		}
+	}
+
+	.after {
+		max-width: 660px;
+		margin: 56px auto 0;
+	}
+	.author {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		padding: 24px 0;
+		border-top: 1px solid var(--rule);
+	}
+	.author p {
+		margin: 0;
+		font-size: 15px;
+		line-height: 1.5;
+		color: var(--text-2);
+	}
+	.author a {
+		color: var(--accent);
+	}
+	.pager {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px;
+	}
+	.pager a {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding: 16px;
+		border: 1px solid var(--rule);
+		border-radius: 10px;
+		text-decoration: none;
+		font-weight: 500;
+	}
+	.pager a:hover {
+		border-color: var(--accent);
+	}
+	.pager .next {
+		text-align: right;
+	}
+</style>

@@ -5,113 +5,139 @@ import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { AUTHOR } from '../../consts';
+import { readingTime } from '../../utils';
 
 // Drafts show in `npm run dev` but are left out of production builds.
 const posts = (
 	await getCollection('articles', ({ data }) => import.meta.env.DEV || !data.draft)
-).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+// Group by year, newest first.
+const byYear = new Map<number, typeof posts>();
+for (const p of posts) {
+	const y = p.data.pubDate.getFullYear();
+	byYear.set(y, [...(byYear.get(y) ?? []), p]);
+}
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-		<style>
-			main {
-				width: 960px;
-			}
-			ul {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 2rem;
-				list-style-type: none;
-				margin: 0;
-				padding: 0;
-			}
-			ul li {
-				width: calc(50% - 1rem);
-			}
-			ul li * {
-				text-decoration: none;
-				transition: 0.2s ease;
-			}
-			ul li:first-child {
-				width: 100%;
-				margin-bottom: 1rem;
-				text-align: center;
-			}
-			ul li:first-child img {
-				width: 100%;
-			}
-			ul li:first-child .title {
-				font-size: 2.369rem;
-			}
-			ul li img {
-				margin-bottom: 0.5rem;
-				border-radius: 12px;
-			}
-			ul li a {
-				display: block;
-			}
-			.title {
-				margin: 0;
-				color: rgb(var(--black));
-				line-height: 1;
-			}
-			.date {
-				margin: 0;
-				color: rgb(var(--gray));
-			}
-			ul li a:hover h4,
-			ul li a:hover .date {
-				color: rgb(var(--accent));
-			}
-			ul a:hover img {
-				box-shadow: var(--box-shadow);
-			}
-			@media (max-width: 720px) {
-				ul {
-					gap: 0.5em;
-				}
-				ul li {
-					width: 100%;
-					text-align: center;
-				}
-				ul li:first-child {
-					margin-bottom: 0;
-				}
-				ul li:first-child .title {
-					font-size: 1.563em;
-				}
-			}
-		</style>
+		<BaseHead title={`Writing — ${AUTHOR}`} description={`Essays by ${AUTHOR}.`} />
 	</head>
 	<body>
 		<Header />
-		<main>
-			<section>
-				<ul>
-					{
-						posts.map((post) => (
-							<li>
-								<a href={`/articles/${post.id}/`}>
-									{post.data.heroImage && (
-										<Image width={720} height={360} src={post.data.heroImage} alt="" />
-									)}
-									<h4 class="title">{post.data.title}</h4>
-									<p class="date">
-										<FormattedDate date={post.data.pubDate} />
-									</p>
-								</a>
-							</li>
-						))
-					}
-				</ul>
+		<main class="container">
+			<section class="head">
+				<h1>Writing</h1>
+				<p>Essays on industrial data, machine learning in practice, and what a chemist's training brings to software.</p>
 			</section>
+
+			{
+				[...byYear].map(([year, list]) => (
+					<section class="year" aria-labelledby={`y${year}`}>
+						<h2 id={`y${year}`} class="eyebrow">{year}</h2>
+						{list.map((post) => (
+							<article>
+								{post.data.heroImage && (
+									<a href={`/articles/${post.id}/`} tabindex="-1" aria-hidden="true" class="thumb">
+										<Image src={post.data.heroImage} alt="" width={400} height={264} />
+									</a>
+								)}
+								<div class="text">
+									<h3>
+										<a href={`/articles/${post.id}/`}>{post.data.title}</a>
+									</h3>
+									{post.data.subtitle && <p class="subtitle">{post.data.subtitle}</p>}
+									<span class="meta">
+										<FormattedDate date={post.data.pubDate} /> · {readingTime(post.body)} min read
+										{post.data.draft && ' · draft'}
+									</span>
+									{post.data.description && <p class="desc">{post.data.description}</p>}
+									{post.data.tags.length > 0 && (
+										<ul class="tags" aria-label="Tags">
+											{post.data.tags.map((t) => <li>#{t}</li>)}
+										</ul>
+									)}
+								</div>
+							</article>
+						))}
+					</section>
+				))
+			}
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	.head {
+		padding: 56px 0 40px;
+	}
+	.head h1 {
+		margin-bottom: 12px;
+		font-size: 34px;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+	}
+	.head p {
+		margin: 0;
+		max-width: 560px;
+		font-size: 17px;
+		color: var(--text-2);
+	}
+	.year {
+		padding-top: 32px;
+		border-top: 1px solid var(--rule);
+	}
+	.year + .year {
+		margin-top: 24px;
+	}
+	article {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 24px;
+		padding: 20px 0;
+	}
+	article + article {
+		border-top: 1px solid var(--rule);
+	}
+	.thumb {
+		flex: 0 0 200px;
+	}
+	.thumb img {
+		display: block;
+		width: 200px;
+		height: 132px;
+		object-fit: cover;
+		border-radius: 8px;
+	}
+	.text {
+		flex: 1 1 320px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+	h3 {
+		font-size: 19px;
+		font-weight: 600;
+		line-height: 1.35;
+	}
+	h3 a {
+		text-decoration: none;
+	}
+	.subtitle {
+		margin: -2px 0 0;
+		color: var(--text-2);
+	}
+	.desc {
+		margin: 2px 0 0;
+		font-size: 15px;
+		color: var(--text-2);
+	}
+	.tags li {
+		color: var(--accent);
+	}
+</style>
