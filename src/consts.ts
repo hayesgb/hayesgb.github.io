@@ -11,7 +11,7 @@ export const TAGLINE = 'Chemist, data scientist, and architect of the systems in
 
 // Short bio used on the landing page and under each article.
 export const SHORT_BIO =
-	'Greg Hayes leads data and AI for Carrier Energy, after roles at Coiled and Ecolab and seventeen years as a coatings chemist.';
+	'Greg Hayes leads data and AI for Carrier Energy, after roles at Coiled and Ecolab and twenty years as a chemist at Valspar.';
 
 export const SOCIAL = [
 	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/gregorybhayes/' },

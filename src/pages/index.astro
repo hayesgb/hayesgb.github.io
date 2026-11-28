@@ -32,8 +32,8 @@ const applications = countApplications(PATENT_GROUPS);
 				<h1>{TAGLINE}</h1>
 				<p>
 					I lead the data and AI function for Carrier Energy, after building data science and engineering
-					teams at Ecolab and Coiled. Before that I spent seventeen years in coil coatings at Valspar,
-					where most of my {granted} U.S. patents come from. Here I write about industrial data, AI, and
+					teams at Ecolab and Coiled. Before that I spent twenty years at Valspar, most of them in coil
+					coatings, which is where most of my {granted} U.S. patents come from. Here I write about industrial data, AI, and
 					how the pieces fit together. Opinions are my own and unrelated to my employer.
 				</p>
 				<div class="links">
@@ -89,6 +89,17 @@ const applications = countApplications(PATENT_GROUPS);
 											<span class="meta">{e.dates}</span>
 											<span class="entry-title">{e.title}</span>
 											{e.summary && <span class="entry-summary">{e.summary}</span>}
+											{e.roles && (
+												<ol class="roles">
+													{e.roles.map((r) => (
+														<li>
+															<span class="meta">{r.dates}</span>
+															<span class="role-title">{r.title}</span>
+															{r.summary && <span class="entry-summary">{r.summary}</span>}
+														</li>
+													))}
+												</ol>
+											)}
 										</div>
 									</li>
 								))}
@@ -280,6 +291,27 @@ const applications = countApplications(PATENT_GROUPS);
 	}
 	.entry-title {
 		font-weight: 600;
+	}
+	.roles {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		margin: 8px 0 0;
+		padding: 0 0 0 14px;
+		list-style: none;
+		border-left: 1px solid var(--rule);
+	}
+	/* Reset the outer timeline's item styles for nested roles. */
+	.timeline .roles li {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		margin: 0;
+		padding: 0;
+		border: none;
+	}
+	.role-title {
+		font-weight: 500;
 	}
 	.entry-summary {
 		font-size: 15px;

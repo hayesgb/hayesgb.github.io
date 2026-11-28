@@ -10,6 +10,14 @@ export interface CareerEntry {
 	icon: TimelineIconName;
 	/** Marks the move from coatings into data science. */
 	pivot?: boolean;
+	/** Successive roles at the same employer, newest first. */
+	roles?: CareerRole[];
+}
+
+export interface CareerRole {
+	dates: string;
+	title: string;
+	summary?: string;
 }
 
 export interface CareerEra {
@@ -22,7 +30,7 @@ export interface CareerEra {
 export const CAREER: CareerEra[] = [
 	{
 		label: 'Data, AI & engineering leadership',
-		span: '2014 – now',
+		span: '2017 – now',
 		current: true,
 		entries: [
 			{
@@ -46,26 +54,31 @@ export const CAREER: CareerEra[] = [
 				summary:
 					'On the founding leadership team of the AI/ML Center of Excellence and owner of its MLOps platform. Created adlfs, the Azure storage filesystem used by pandas, Dask, Xarray and Zarr.',
 			},
-			{
-				dates: 'Jan 2014 – Mar 2017',
-				icon: 'flask-chart',
-				title: 'Valspar · Global Technical Director / Principal Scientist',
-				summary:
-					'The pivot: led an enterprise R&D innovation team and established machine learning as a working discipline inside a coatings company.',
-				pivot: true,
-			},
 		],
 	},
 	{
 		label: 'Coatings & chemistry',
-		span: '1990 – 2013',
+		span: '1990 – 2017',
 		entries: [
 			{
-				dates: 'Oct 1996 – Dec 2013',
-				icon: 'flask',
-				title: 'Valspar (formerly Lilly Industries) · Chemist to Global Technical Manager, Coil Coatings',
-				summary:
-					'Seventeen years from bench chemist to global technical owner of coil coatings, including the WeatherXL polymer redesign that let the product be made, and sold, worldwide.',
+				dates: 'Oct 1996 – Mar 2017',
+				icon: 'flask-chart',
+				title: 'Valspar (formerly Lilly Industries)',
+				pivot: true,
+				roles: [
+					{
+						dates: '2014 – 2017',
+						title: 'Global Technical Director / Principal Scientist',
+						summary:
+							'The pivot: led an enterprise R&D innovation team and established machine learning as a working discipline inside a coatings company.',
+					},
+					{
+						dates: '1996 – 2013',
+						title: 'Chemist to Global Technical Manager, Coil Coatings',
+						summary:
+							'From bench chemist to global technical owner of coil coatings, including the WeatherXL polymer redesign that let the product be made, and sold, worldwide.',
+					},
+				],
 			},
 			{
 				dates: '1994 – 1996',
