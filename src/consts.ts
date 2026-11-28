@@ -3,7 +3,7 @@
 
 export const SITE_TITLE = 'Greg Hayes';
 export const SITE_DESCRIPTION =
-	'Greg Hayes leads data and AI product teams in energy and industry: virtual power plants, forecasting and ML platforms, after twenty years in coatings chemistry.';
+	'Greg Hayes leads data and AI product teams in energy and industry: grid flexibility, forecasting and ML platforms, after twenty years in coatings chemistry.';
 export const AUTHOR = 'Greg Hayes';
 
 // Homepage <title> and og:title. SITE_TITLE stays the brand for the RSS feed.
@@ -13,7 +13,7 @@ export const HOME_TITLE = 'Greg Hayes — Data & AI leadership for energy & indu
 export const TAGLINE = 'Building AI products and the teams that ship them.';
 
 // Landing-page subtitle under TAGLINE.
-export const TAGLINE_SUB = 'In formulated coatings, hospital infection prevention, and grid-flexible homes.';
+export const TAGLINE_SUB = 'In grid flexibility, hospital infection prevention, and formulated coatings.';
 
 // Short bio shown under each article.
 export const SHORT_BIO =
