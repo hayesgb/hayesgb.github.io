@@ -38,21 +38,21 @@ export const CAREER: CareerEra[] = [
 				icon: 'bolt',
 				title: 'Carrier · Associate Director, Data Science Strategy & Architecture',
 				summary:
-					'Founded and lead the data and AI function for Carrier Energy, which turns residential HVAC into dispatchable grid capacity. Carrier’s technical counterpart in the Carrier–Google Cloud partnership.',
+					'Founded and lead the data and AI function for Carrier Energy, which turns residential HVAC into dispatchable grid capacity. The platform is the technical foundation of the Carrier–Google Cloud partnership announced in March 2025, and Carrier is the launch partner for battery-enabled heat pumps in PG&E’s SHARE virtual power plant.',
 			},
 			{
 				dates: 'Jan 2022 – Feb 2023',
 				icon: 'cluster',
 				title: 'Coiled · Senior Director of Engineering',
 				summary:
-					'Led global engineering for the company behind Dask, including the open-source project’s core maintainers, growing the team from 15 to 30.',
+					'Led global engineering for the company behind Dask, including the open-source project’s core maintainers, growing the team from 15 to 30. Defined the commercial product, a version-pinned runtime with an open benchmark suite, as enterprise revenue grew 4.7×.',
 			},
 			{
 				dates: 'Apr 2017 – Jan 2022',
 				icon: 'network',
 				title: 'Ecolab · Data Science Director, Enterprise Advanced Analytics',
 				summary:
-					'On the founding leadership team of the AI/ML Center of Excellence and owner of its MLOps platform. Created adlfs, the Azure storage filesystem used by pandas, Dask, Xarray and Zarr.',
+					'On the founding leadership team that grew the AI/ML Center of Excellence from zero to 50, and owner of the MLOps platform that cut time to production from 24 months to under 12. First-named inventor on the hygiene-sensing patent behind Patient Room Program Pro. Created adlfs, the Azure storage filesystem used by pandas, Dask, Xarray and Zarr.',
 			},
 		],
 	},
@@ -70,7 +70,7 @@ export const CAREER: CareerEra[] = [
 						dates: '2014 – 2017',
 						title: 'Global Technical Director / Principal Scientist',
 						summary:
-							'The pivot: led an enterprise R&D innovation team and established machine learning as a working discipline inside a coatings company.',
+							'The pivot: led an enterprise R&D innovation team and established machine learning inside a coatings company. Its color-match models for metallic and pearlescent finishes save an estimated $3M+ a year. President’s Award for Innovation Leadership, 2014.',
 					},
 					{
 						dates: '1996 – 2013',
