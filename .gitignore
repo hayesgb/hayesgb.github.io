@@ -25,3 +25,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Private design docs (EGM); this repo is public
+docs/designs/
+
+# Working notes for EGM and design (briefs, checklists); not committed
+scratch/
