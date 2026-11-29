@@ -1,11 +1,13 @@
 # AGENTS.md
 
-Astro-powered static site (Greg's Workbench). Node 20+. No test suite.
+Astro-powered static site (Greg's Workbench). Node 22.23.4+. No test suite.
 
 ## Setup
 
+- Node version is set by `.nvmrc` (used by CI and by `nvm use`). With nvm:
+  `nvm install && nvm alias default "$(cat .nvmrc)"`. Astro needs Node >= 22.23.4
+  (`engines` in `package.json`).
 - `npm install` to install dependencies.
-- Node >= 20 required (CI pins Node 20; `package.json` requires `>=22.12.0` locally).
 
 ## Commands
 
@@ -21,6 +23,11 @@ Astro-powered static site (Greg's Workbench). Node 20+. No test suite.
 - **Automated**: pushing to `main` triggers `.github/workflows/pelican.yml`, which
   runs `npm ci && npx astro build` and publishes `dist/` to GitHub Pages via the
   official `actions/deploy-pages` action. This is the normal path — no manual deploy step.
+- **Pull requests** to `main` run the same workflow as a build-only check (no Pages
+  steps, no deploy), in their own concurrency group so they can't cancel a live deploy.
+- **Dependabot** (`.github/dependabot.yml`) opens weekly PRs: npm minor and patch updates
+  grouped into one PR, npm majors separately, and all GitHub Actions updates grouped.
+  `.nvmrc` is not managed by Dependabot; bump it by hand.
 - GitHub Pages must be set to deploy from **GitHub Actions** (Settings → Pages → Source).
 - `astro.config.mjs` sets `site: 'https://gregoryhayes.us'` (used for sitemap, RSS, canonical URLs).
 
