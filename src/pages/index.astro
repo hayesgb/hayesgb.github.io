@@ -7,7 +7,7 @@ import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import TimelineIcon from '../components/TimelineIcon.astro';
-import { SITE_DESCRIPTION, SITE_TITLE, SOCIAL, TAGLINE } from '../consts';
+import { HOME_TITLE, SITE_DESCRIPTION, SOCIAL, TAGLINE, TAGLINE_SUB } from '../consts';
 import { CAREER } from '../data/career';
 import { countApplications, countGranted, PATENT_GROUPS } from '../data/patents';
 import { readingTime } from '../utils';
@@ -22,19 +22,27 @@ const applications = countApplications(PATENT_GROUPS);
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead title={HOME_TITLE} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
 		<Header />
 		<main class="container">
 			<section class="intro">
 				<Avatar size={96} loading="eager" />
-				<h1>{TAGLINE}</h1>
+				<hgroup class="headline">
+					<h1>{TAGLINE}</h1>
+					<p class="dek">{TAGLINE_SUB}</p>
+				</hgroup>
 				<p>
-					I lead the data and AI function for Carrier Energy, after building data science and engineering
-					teams at Ecolab and Coiled. Before that I spent twenty years at Valspar, most of them in coil
-					coatings, which is where most of my {granted} U.S. patents come from. Here I write about industrial data, AI, and
-					how the pieces fit together. Opinions are my own and unrelated to my employer.
+					I've built data and AI capabilities from zero three times: at Valspar, where I brought machine
+					learning into coatings R&amp;D; at Ecolab, on the team that built its data science Center of
+					Excellence; and now at Carrier Energy, where I lead data and AI. In between I led engineering at
+					Coiled, the company behind Dask.
+				</p>
+				<p>
+					I started as a coatings chemist, and twenty years at Valspar are where most of my {granted} U.S.
+					patents come from. Here I write about industrial data, AI, and how the pieces fit together.
+					Opinions are my own and unrelated to my employer.
 				</p>
 				<div class="links">
 					{SOCIAL.map((s) => <a href={s.href} rel="me noopener">{s.label}</a>)}
@@ -146,6 +154,11 @@ const applications = countApplications(PATENT_GROUPS);
 		gap: 24px;
 		padding: 56px 0 56px;
 	}
+	.headline {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
 	.intro h1 {
 		font-size: 34px;
 		font-weight: 600;
@@ -155,6 +168,10 @@ const applications = countApplications(PATENT_GROUPS);
 		margin: 0;
 		font-size: 17px;
 		color: var(--text-2);
+	}
+	.intro .dek {
+		font-size: 19px;
+		color: var(--muted);
 	}
 	.links {
 		display: flex;

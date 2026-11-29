@@ -4,6 +4,8 @@
 export interface Patent {
 	title: string;
 	numbers: { id: string; href: string }[];
+	/** Short public note, e.g. the product a patent shipped in. */
+	note?: string;
 }
 
 export interface PatentGroup {
@@ -25,6 +27,7 @@ export const PATENT_GROUPS: PatentGroup[] = [
 			{
 				title: 'Hygiene management for reducing illnesses and infections caused by ineffective hygiene practices',
 				numbers: [g('US 11308788 B2')],
+				note: 'Commercialized as Ecolab Patient Room Program Pro.',
 			},
 		],
 	},
@@ -46,8 +49,8 @@ export const PATENT_GROUPS: PatentGroup[] = [
 		field: 'Energy & HVAC',
 		patents: [
 			{
-				// Descriptive label; replace with the application's exact title.
-				title: 'Grid-interactive HVAC energy management (with Viessmann)',
+				title: 'Offsetting power used by air conditioning systems',
+				note: 'Carrier and Viessmann, jointly assigned.',
 				numbers: [g('US 20260066683 A1')],
 			},
 		],

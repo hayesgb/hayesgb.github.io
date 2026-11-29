@@ -10,11 +10,14 @@ Source of Greg's Workbench, a static Astro site. Markdown in `content/` is valid
 
 | Export | Type | Imported by |
 | --- | --- | --- |
-| `SITE_TITLE` | `string` | `BaseHead`, `Header`, landing page, article list, RSS feed |
-| `SITE_DESCRIPTION` | `string` | `BlogPost`, landing page, article list, RSS feed |
-| `AUTHOR` | `string` | `Footer`, about page, landing page (imported there but unused) |
-| `LANDING_PAGE_TITLE` | `string` | Landing page |
-| `SOCIAL` | `{ label, href }[]` | `Header`, `Footer` |
+| `SITE_TITLE` | `string` | `BaseHead`, RSS feed |
+| `SITE_DESCRIPTION` | `string` | `BlogPost`, landing page |
+| `AUTHOR` | `string` | `Header`, `Footer`, `Avatar`, `BlogPost`, patents page, article list, pages route (`[...slug]`) |
+| `TAGLINE` | `string` | Landing page |
+| `TAGLINE_SUB` | `string` | Landing page |
+| `HOME_TITLE` | `string` | Landing page |
+| `SHORT_BIO` | `string` | `BlogPost` |
+| `SOCIAL` | `{ label, href }[]` | `Footer`, landing page |
 | `DEFAULT_PAGINATION` | `number` | Nothing |
 
 ### `content.config.ts`

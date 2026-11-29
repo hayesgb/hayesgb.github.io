@@ -32,6 +32,7 @@ const applications = countApplications(PATENT_GROUPS);
 							{grp.patents.map((p) => (
 								<li>
 									<span class="ptitle">{p.title}</span>
+									{p.note && <span class="note">{p.note}</span>}
 									<span class="nums">
 										{p.numbers.map((n) => (
 											<span>
@@ -85,6 +86,10 @@ const applications = countApplications(PATENT_GROUPS);
 	}
 	.ptitle {
 		font-weight: 500;
+	}
+	.note {
+		font-size: 14px;
+		color: var(--text-2);
 	}
 	.nums {
 		display: flex;
