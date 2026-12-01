@@ -3,7 +3,7 @@ title: Invent or Engineer?
 subtitle: Finding the line between the two
 description: A robotics coach said to engineer, not invent. Enterprise IT often says invention is the product team's job. US patent law draws the line more precisely, and it doesn't follow job titles.
 tags: [invention, engineering, architecture, patents]
-pubDate: 2026-12-01
+pubDate: 2026-11-30
 draft: false
 ---
 
